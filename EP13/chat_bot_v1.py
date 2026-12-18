@@ -89,7 +89,7 @@ while True:
         context += f"[page {page_number}] \n {doc.page_content} \n\n"
     response = ""
     for chunk in answer_chain.stream({"context": context, "chat_history" : chat_history, "question": search_query}):
-        print(chunk, end = "", flush=True)
+       
         response+=chunk
     chat_history.append(HumanMessage(query))
     chat_history.append(AIMessage(response))
